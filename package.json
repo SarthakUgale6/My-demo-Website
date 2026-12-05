@@ -1,0 +1,11 @@
+{
+  "name": "niryat-kranti-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Niryat Kranti Foundation interactive 3D global trade portal with Netlify Database backend",
+  "dependencies": {
+    "@netlify/database": "^1.0.0",
+    "@netlify/functions": "^3.0.0"
+  }
+}

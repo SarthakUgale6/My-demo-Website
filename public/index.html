@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Niryat Kranti Foundation — Building People. Empowering Businesses. Enabling Global Opportunities.</title>
+  <meta name="description" content="Niryat Kranti Foundation (Section 8 Not-for-Profit) connects individuals, entrepreneurs, businesses, professionals, and institutions to strengthen enterprises and expand global trade." />
+
+  <!-- Typography: Outfit + Instrument Serif + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/sections.css" />
+
+  <!-- Locally vendored geographic library (zero GSAP/Lenis scroll hijack overhead) -->
+  <script src="./vendor/topojson-client.min.js" defer></script>
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <!-- Ambient Cursor Halo Reticle (keeps native pointer instant) -->
+  <div id="nk-cursor-ring" class="nk-cursor-ring" aria-hidden="true">
+    <span id="nk-cursor-label" class="nk-cursor-label">EXPLORE</span>
+  </div>
+
+  <!-- Top Scroll Progress Rail -->
+  <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Sticky Glass Navigation Header -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-lockup" data-scroll-link="#hero">
+        <span class="brand-monogram">NK</span>
+        <span class="brand-text">
+          <span class="brand-text__name">Niryat Kranti</span>
+          <span class="brand-text__sub">Section 8 Foundation</span>
+        </span>
+      </a>
+
+      <nav class="header-nav-links" aria-label="Primary">
+        <a href="#introduction" class="header-nav-link" data-scroll-link="#introduction">About</a>
+        <a href="#ecosystem" class="header-nav-link" data-scroll-link="#ecosystem">Ecosystem</a>
+        <a href="#segments" class="header-nav-link" data-scroll-link="#segments">Segments</a>
+        <a href="#programs" class="header-nav-link" data-scroll-link="#programs">Programs</a>
+        <a href="#services" class="header-nav-link" data-scroll-link="#services">Services</a>
+        <a href="#resources" class="header-nav-link" data-scroll-link="#resources">Resources</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-telemetry-pill">
+          <span class="pulse-dot"></span>
+          <span id="header-telemetry-label">00 // GLOBAL GATEWAY</span>
+        </div>
+        <button class="btn btn--primary btn--sm" data-prefill-enquiry="Enterprise Membership" data-magnetic="0.28" type="button">
+          Become Part of NK
+        </button>
+        <button id="menu-open-btn" class="menu-toggle-btn" aria-label="Open Navigation Drawer" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="7" x2="21" y2="7" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="9" y1="17" x2="21" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fullscreen Command Drawer -->
+  <div id="command-drawer" class="command-drawer" aria-hidden="true">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center">
+      <div class="brand-lockup">
+        <span class="brand-monogram">NK</span>
+        <span class="brand-text">
+          <span class="brand-text__name">Niryat Kranti Foundation</span>
+          <span class="brand-text__sub">CIN: U94990MR2026NPL479212</span>
+        </span>
+      </div>
+      <button id="menu-close-btn" class="btn btn--glass btn--sm" type="button">Close [ESC]</button>
+    </div>
+
+    <div class="container drawer-grid">
+      <div class="drawer-nav">
+        <button class="drawer-nav-item" data-scroll-link="#hero" type="button">
+          <span class="drawer-nav-num">00</span>
+          <span class="drawer-nav-title">Global Trade Gateway</span>
+          <span class="drawer-nav-sub">Interactive 3D Earth</span>
+        </button>
+        <button class="drawer-nav-item" data-open-about type="button">
+          <span class="drawer-nav-num">01</span>
+          <span class="drawer-nav-title">About &amp; 7 Core Objectives</span>
+          <span class="drawer-nav-sub">Vision, Mission &amp; Charter</span>
+        </button>
+        <button class="drawer-nav-item" data-scroll-link="#ecosystem" type="button">
+          <span class="drawer-nav-num">02</span>
+          <span class="drawer-nav-title">Our Ecosystem (5 Stakeholders)</span>
+          <span class="drawer-nav-sub">Leaders · Interns · Partners · Members · Collaborators</span>
+        </button>
+        <button class="drawer-nav-item" data-scroll-link="#segments" type="button">
+          <span class="drawer-nav-num">03</span>
+          <span class="drawer-nav-title">Business Segments</span>
+          <span class="drawer-nav-sub">6 Industry Clusters</span>
+        </button>
+        <button class="drawer-nav-item" data-scroll-link="#programs" type="button">
+          <span class="drawer-nav-num">04</span>
+          <span class="drawer-nav-title">Programs &amp; 4-Month Internship</span>
+          <span class="drawer-nav-sub">Learn · Guide · Lead · Grow</span>
+        </button>
+        <button class="drawer-nav-item" data-scroll-link="#services" type="button">
+          <span class="drawer-nav-num">05</span>
+          <span class="drawer-nav-title">Expertise &amp; Services</span>
+          <span class="drawer-nav-sub">6 Capability Tracks</span>
+        </button>
+        <button class="drawer-nav-item" data-scroll-link="#resources" type="button">
+          <span class="drawer-nav-num">06</span>
+          <span class="drawer-nav-title">Knowledge &amp; Trade Briefs</span>
+          <span class="drawer-nav-sub">Starter Frameworks</span>
+        </button>
+        <button class="drawer-nav-item" data-scroll-link="#connect" type="button">
+          <span class="drawer-nav-num">07</span>
+          <span class="drawer-nav-title">Collaborate &amp; Enquire</span>
+          <span class="drawer-nav-sub">Direct Application Hub</span>
+        </button>
+      </div>
+
+      <div style="padding:28px;border-radius:var(--r-xl);background:rgba(13,24,48,0.65);border:1px solid var(--border-dark);align-self:center">
+        <span class="font-mono" style="font-size:0.7rem;color:var(--saffron)">SECRETARIAT // NASHIK, INDIA</span>
+        <h3 class="font-display" style="font-size:1.5rem;font-weight:700;margin:10px 0 14px">Registered Office &amp; Desk</h3>
+        <p style="color:var(--ink-light-muted);font-size:0.92rem;margin-bottom:18px">
+          Virgaon, Baglan, Satana, Nashik, Maharashtra – 423301, India<br />
+          Mon – Sat · 10:00 AM – 6:00 PM IST
+        </p>
+        <div style="display:flex;flex-direction:column;gap:8px;font-family:var(--font-mono);font-size:0.8rem;margin-bottom:22px">
+          <a href="mailto:niryatkranti@gmail.com" style="color:var(--cyan)">niryatkranti@gmail.com</a>
+          <span>+91 9834555320 &middot; +91 8880466104</span>
+        </div>
+        <button class="btn btn--primary" data-prefill-enquiry="General Participation" type="button" style="width:100%">
+          Start Participation Application &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-main">
+    <!-- ===================================================================
+         HERO: INTERACTIVE 3D EARTH GEOGRAPHIC DIAGRAM & GLOBAL TELEMETRY
+         =================================================================== -->
+    <section id="hero" class="hero-section">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <canvas id="constellation-canvas" class="constellation-layer" aria-hidden="true"></canvas>
+
+      <div class="container hero-layout">
+        <!-- Left Editorial Copy + Lens Switcher -->
+        <div>
+          <div class="hero-eyebrow">
+            <span class="pulse-dot"></span>
+            <span id="hero-eyebrow-tag" class="hero-eyebrow__tag">SECTION 8 COMPANY · GLOBAL TRADE CORRIDORS</span>
+            <span class="hero-eyebrow__sep"></span>
+            <span class="hero-eyebrow__cin">CIN: U94990MR2026NPL479212</span>
+          </div>
+
+          <h1 id="hero-title-dynamic" class="hero-title">
+            Building People.
+            <span class="hero-title__italic text-gradient-saffron">Enabling Global</span>
+            <span class="text-gradient-cyan">Opportunities.</span>
+          </h1>
+
+          <p id="hero-subtitle-dynamic" class="hero-subtitle">
+            An interactive collaborative ecosystem connecting individuals, MSMEs, farmers, exporters, and institutions across India with sustainable domestic and international market corridors.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#ecosystem" class="btn btn--primary" data-scroll-link="#ecosystem" data-magnetic="0.25">
+              Explore Our Ecosystem <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="#connect" class="btn btn--glass" data-scroll-link="#connect" data-magnetic="0.25">
+              Connect With Us
+            </a>
+            <button class="btn btn--glass" data-open-about type="button">
+              Foundation Charter
+            </button>
+          </div>
+
+          <!-- 3 Interactive Telemetry Lenses -->
+          <div class="hero-lens-grid" role="tablist" aria-label="Hero Perspectives">
+            <button class="hero-lens-btn is-active" data-hero-lens="0" type="button">
+              <span class="hero-lens-btn__num">01 // GLOBE</span>
+              <span class="hero-lens-btn__title">Trade Corridors</span>
+            </button>
+            <button class="hero-lens-btn" data-hero-lens="1" type="button">
+              <span class="hero-lens-btn__num">02 // NETWORK</span>
+              <span class="hero-lens-btn__title">5 Stakeholders</span>
+            </button>
+            <button class="hero-lens-btn" data-hero-lens="2" type="button">
+              <span class="hero-lens-btn__num">03 // SECTORS</span>
+              <span class="hero-lens-btn__title">Cargo Matrix</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Interactive 3D Earth Stage -->
+        <div>
+          <div id="earth-stage" class="earth-stage" data-cursor-label="MOVE / DRAG EARTH">
+            <div class="earth-orbit-ring" aria-hidden="true"></div>
+            <div class="earth-orbit-ring earth-orbit-ring--outer" aria-hidden="true"></div>
+
+            <div class="earth-hud-top">
+              <span class="pulse-dot"></span>
+              <span>MOVE CURSOR TO ROTATE GLOBE &middot; CLICK PINS</span>
+              <button id="earth-reset-btn" type="button" style="color:var(--gold);font-weight:700;margin-left:4px">[INDIA]</button>
+            </div>
+
+            <div class="earth-canvas-wrap">
+              <canvas id="earth-canvas" aria-label="Interactive 3D Earth Geographic Trade Diagram"></canvas>
+              <div id="earth-pins-layer" class="earth-pins-layer"></div>
+            </div>
+          </div>
+
+          <!-- Corridor Filter & Live Telemetry HUD Card -->
+          <div class="earth-hud-card">
+            <div class="corridor-pills" role="group" aria-label="Filter Global Trade Corridors">
+              <button class="corridor-pill is-active" data-region-filter="all" type="button">All Corridors (12)</button>
+              <button class="corridor-pill" data-region-filter="middle-east" type="button">Middle East</button>
+              <button class="corridor-pill" data-region-filter="europe" type="button">Europe</button>
+              <button class="corridor-pill" data-region-filter="asean" type="button">ASEAN &amp; Pacific</button>
+              <button class="corridor-pill" data-region-filter="africa" type="button">Africa</button>
+              <button class="corridor-pill" data-region-filter="americas" type="button">Americas</button>
+            </div>
+
+            <div class="corridor-telemetry-row">
+              <div>
+                <div id="corridor-hub-name" class="corridor-hub-name">Dubai / Jebel Ali, UAE</div>
+                <div id="corridor-meta" class="corridor-meta">Maritime &amp; Air · 4–6 Days</div>
+              </div>
+              <div id="corridor-tags" class="corridor-tags"></div>
+            </div>
+            <p id="corridor-note" style="font-size:0.78rem;color:var(--ink-light-muted);margin-top:10px"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Velocity-Linked Kinetic Trade Marquee -->
+    <div class="marquee-band" aria-hidden="true">
+      <div id="marquee-track" class="marquee-track">
+        <span class="marquee-item"><span class="marquee-dot"></span><strong>NIRYAT KRANTI FOUNDATION</strong></span>
+        <span class="marquee-item"><span class="marquee-dot"></span>HORTICULTURE &amp; FPO EXPORTS</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>MSME CAPABILITY ENGINE</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>4-MONTH APPLIED INTERNSHIPS</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>GLOBAL TRADE CORRIDORS</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>SECTION 8 GOVERNANCE</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>NASHIK TO GLOBAL MARKETS</span>
+        <span class="marquee-item"><span class="marquee-dot"></span><strong>NIRYAT KRANTI FOUNDATION</strong></span>
+        <span class="marquee-item"><span class="marquee-dot"></span>HORTICULTURE &amp; FPO EXPORTS</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>MSME CAPABILITY ENGINE</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>4-MONTH APPLIED INTERNSHIPS</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>GLOBAL TRADE CORRIDORS</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>SECTION 8 GOVERNANCE</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>NASHIK TO GLOBAL MARKETS</span>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         SECTION 01: INTRODUCTION & SCROLL-DRAWN APPROACH TIMELINE
+         =================================================================== -->
+    <section id="introduction" class="band band--ivory">
+      <div class="container">
+        <div class="intro-split">
+          <div class="reveal-up">
+            <div class="section-tag">
+              <span class="section-tag__badge">01</span>
+              <span>INTRODUCTION</span>
+              <span class="section-tag__line"></span>
+            </div>
+            <h2 class="section-heading">
+              More Than an Organisation.
+              <span class="font-serif-italic" style="color:var(--saffron)">A Connected</span> Ecosystem.
+            </h2>
+          </div>
+
+          <div class="intro-copy reveal-up">
+            <p>
+              <strong>Niryat Kranti Foundation</strong> is a Section 8 not-for-profit company uniting individuals, entrepreneurs, enterprises, professionals, and institutions to develop real-world capabilities and unlock sustainable trade growth.
+            </p>
+            <p>
+              Lasting economic resilience requires skilled talent, market-ready MSMEs, accessible domain advisory, aligned institutional partnerships, and structured pathways into domestic and global commerce.
+            </p>
+            <div class="intro-legal-strip">
+              <span class="legal-chip">CIN: U94990MR2026NPL479212</span>
+              <span class="legal-chip">NGO Darpan: MH/2026/1165187</span>
+              <button class="legal-chip" data-open-about type="button" style="cursor:pointer;border-color:var(--saffron);font-weight:700">
+                Read 7 Objectives &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll-Drawn SVG Pipeline -->
+        <div class="approach-block">
+          <div class="approach-header reveal-up">
+            <div>
+              <div class="section-tag">
+                <span class="section-tag__badge">METHOD</span>
+                <span>OUR 5-STEP APPROACH</span>
+              </div>
+              <h3 class="font-display" style="font-size:clamp(1.6rem,3vw,2.35rem);font-weight:700">
+                Scroll-Driven Ecosystem Progression
+              </h3>
+            </div>
+            <p style="max-width:440px;color:var(--ink-dark-muted);font-size:0.94rem">
+              Every initiative moves sequentially from human connection and capability building to enterprise enablement and global expansion.
+            </p>
+          </div>
+
+          <div id="approach-pipeline-wrap" class="approach-pipeline-wrap">
+            <svg class="approach-svg-line" viewBox="0 0 1000 44" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 10 22 C 180 4, 320 40, 500 22 C 680 4, 820 40, 990 22" stroke="rgba(11,19,38,0.12)" stroke-width="3" fill="none" />
+              <path id="approach-svg-path" d="M 10 22 C 180 4, 320 40, 500 22 C 680 4, 820 40, 990 22" stroke="#ff7a18" stroke-width="3.5" stroke-linecap="round" fill="none" />
+            </svg>
+            <div id="approach-grid" class="approach-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 02: WHAT WE FOCUS ON (3D SPECULAR CARDS)
+         =================================================================== -->
+    <section id="focus-areas" class="band band--dark">
+      <div class="container">
+        <div class="section-head-split reveal-up">
+          <div>
+            <div class="section-tag">
+              <span class="section-tag__badge">02</span>
+              <span>WHAT WE FOCUS ON</span>
+              <span class="section-tag__line"></span>
+            </div>
+            <h2 class="section-heading">
+              Six Interconnected <span class="text-gradient-saffron">Focus Areas</span>
+            </h2>
+          </div>
+          <p class="section-subcopy">
+            Core pillars through which Niryat Kranti develops capable people, equips entrepreneurs, and accelerates enterprise trade readiness.
+          </p>
+        </div>
+
+        <div id="focus-grid" class="focus-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 03: OUR ECOSYSTEM (5 STAKEHOLDERS + 3D POLYHEDRON + MONOLITHS)
+         =================================================================== -->
+    <section id="ecosystem" class="band band--abyss">
+      <div class="container">
+        <div class="section-head-split reveal-up">
+          <div>
+            <div class="section-tag">
+              <span class="section-tag__badge">03</span>
+              <span>OUR ECOSYSTEM</span>
+              <span class="section-tag__line"></span>
+            </div>
+            <h2 class="section-heading">
+              Five Stakeholders. <span class="text-gradient-cyan">One Synchronized</span> Ecosystem.
+            </h2>
+          </div>
+          <p class="section-subcopy">
+            Move your cursor across the 3D network polyhedron or select any stakeholder layer to inspect responsibilities and participation paths.
+          </p>
+        </div>
+
+        <div class="ecosystem-shell">
+          <div id="stakeholder-tabs" class="stakeholder-tabs reveal-up"></div>
+
+          <div class="ecosystem-stage reveal-up">
+            <div class="ecosystem-visual-row">
+              <div class="polyhedron-box" data-cursor-label="TILT NETWORK">
+                <canvas id="polyhedron-canvas" aria-label="Interactive 3D Stakeholder Polyhedron"></canvas>
+              </div>
+              <div id="monolith-bars" class="monolith-bars"></div>
+            </div>
+            <div id="stakeholder-detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 04: WHO WE WORK WITH (BENTO SECTOR SHOWCASE)
+         =================================================================== -->
+    <section id="segments" class="band band--ivory">
+      <div class="container">
+        <div class="section-head-split reveal-up">
+          <div>
+            <div class="section-tag">
+              <span class="section-tag__badge">04</span>
+              <span>WHO WE WORK WITH</span>
+              <span class="section-tag__line"></span>
+            </div>
+            <h2 class="section-heading">
+              Connecting Enterprises <span class="font-serif-italic" style="color:var(--saffron)">Across</span> Industries.
+            </h2>
+          </div>
+          <p class="section-subcopy">
+            Six core enterprise segments engaged by Niryat Kranti—click any tile to inspect specific compliance, operational, and export capabilities.
+          </p>
+        </div>
+
+        <div id="segments-bento" class="segments-bento"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 05: PROGRAMS & 4-MONTH INTERNSHIP CYCLE
+         =================================================================== -->
+    <section id="programs" class="band band--white">
+      <div class="container">
+        <div class="section-head-split reveal-up">
+          <div>
+            <div class="section-tag">
+              <span class="section-tag__badge">05</span>
+              <span>PROGRAMS &amp; INITIATIVES</span>
+              <span class="section-tag__line"></span>
+            </div>
+            <h2 class="section-heading">
+              Developing People. <span style="color:var(--saffron)">Enabling Progress.</span>
+            </h2>
+          </div>
+          <p class="section-subcopy">
+            Note: <em>Intern Team Leadership</em> operates as an elevated coordination track inside the 4-month Internship Program rather than a separate stakeholder category.
+          </p>
+        </div>
+
+        <div id="programs-grid" class="programs-top-grid"></div>
+
+        <!-- Interactive 4-Month Internship Cycle Stepper -->
+        <div class="cycle-panel reveal-up">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+            <div>
+              <span class="font-mono" style="font-size:0.72rem;color:var(--saffron)">STRUCTURED TALENT ARCHITECTURE</span>
+              <h3 class="font-display" style="font-size:1.6rem;font-weight:700;margin-top:4px">Inside the 4-Month Project Cycle</h3>
+            </div>
+            <span class="seg-pill">Real Deliverables &middot; Verified Portfolio</span>
+          </div>
+
+          <div id="cycle-months" class="cycle-months"></div>
+          <div id="cycle-output" class="cycle-output"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 06: SERVICES & EXPERTISE MATRIX
+         =================================================================== -->
+    <section id="services" class="band band--dark">
+      <div class="container">
+        <div class="services-banner reveal-up">
+          <img
+            src="./assets/images/services-skyline.jpg"
+            alt="Global commercial district and logistics corridors"
+            class="services-banner__img"
+            loading="lazy"
+            onerror="this.style.display='none'"
+          />
+          <div class="services-banner__content">
+            <div class="section-tag" style="justify-content:center">
+              <span class="section-tag__badge">06</span>
+              <span>SERVICES &amp; CAPABILITIES</span>
+            </div>
+            <h2 class="section-heading" style="margin-bottom:16px">
+              Connecting Businesses With <span class="text-gradient-saffron">The Right Expertise.</span>
+            </h2>
+            <p style="color:var(--ink-light-muted);font-size:1.02rem">
+              Niryat Kranti facilitates specialized solutions across strategy, intelligence, global trade, branding, and digital engineering through internal capabilities and verified partners.
+            </p>
+          </div>
+        </div>
+
+        <div id="services-grid" class="services-grid"></div>
+        <p style="margin-top:24px;font-size:0.8rem;color:var(--ink-light-subtle);text-align:center">
+          Disclaimer: Specific service availability, deliverables, pricing, and engagement conditions depend on the relevant department, service provider, and agreed scope of work.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         INTERACTIVE NK PATHWAY WIZARD (ADDED VALUE UPGRADE)
+         =================================================================== -->
+    <section id="pathways" class="band band--ivory">
+      <div class="container">
+        <div class="pathway-box reveal-up">
+          <div class="section-tag">
+            <span class="section-tag__badge">07</span>
+            <span>INTERACTIVE PARTICIPATION NAVIGATOR</span>
+          </div>
+          <h2 class="section-heading" style="font-size:clamp(1.75rem,3.4vw,2.7rem)">
+            Find Your Tailored <span style="color:var(--saffron)">Niryat Kranti</span> Pathway
+          </h2>
+          <p style="color:var(--ink-dark-muted);max-width:640px;margin-top:10px">
+            Select who you represent to preview your 4-stage onboarding roadmap and launch an application pre-configured for your profile.
+          </p>
+
+          <div id="pathway-roles" class="pathway-roles"></div>
+          <div id="pathway-output"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         KNOWLEDGE & STARTER INTELLIGENCE HUB (REPLACES EMPTY RESOURCES)
+         =================================================================== -->
+    <section id="resources" class="band band--abyss">
+      <div class="container">
+        <div class="section-head-split reveal-up">
+          <div>
+            <div class="section-tag">
+              <span class="section-tag__badge">08</span>
+              <span>KNOWLEDGE &amp; TRADE HUB</span>
+              <span class="section-tag__line"></span>
+            </div>
+            <h2 class="section-heading">
+              Starter Frameworks &amp; <span class="text-gradient-cyan">Market Briefs</span>
+            </h2>
+          </div>
+          <p class="section-subcopy">
+            Curated Foundation starter briefs and export-readiness checklists designed to replace placeholder gaps with immediate practical utility.
+          </p>
+        </div>
+
+        <div class="resources-controls reveal-up">
+          <div id="resource-filters" class="corridor-pills" style="margin-bottom:0"></div>
+          <input id="resource-search" class="resource-search" type="search" placeholder="Search briefs (e.g. FPO, EXIM, Nashik, EU)..." aria-label="Search Knowledge Briefs" />
+        </div>
+
+        <div id="resources-grid" class="resources-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 09: COLLABORATE & EXECUTIVE ENQUIRY CENTER
+         =================================================================== -->
+    <section id="connect" class="band band--dark">
+      <div class="container connect-split">
+        <div class="reveal-up">
+          <div class="section-tag">
+            <span class="section-tag__badge">09</span>
+            <span>COLLABORATE</span>
+            <span class="section-tag__line"></span>
+          </div>
+          <h2 class="section-heading" style="margin-bottom:18px">
+            Be Part of a <span class="text-gradient-saffron">Growing Ecosystem.</span>
+          </h2>
+          <p style="color:var(--ink-light-muted);font-size:1rem">
+            Whether you are an FPO in Nashik, an MSME scaling exports, an agency partner, a university, or an ambitious student, connect directly with the Niryat Kranti Secretariat.
+          </p>
+
+          <div class="contact-card-stack">
+            <a href="mailto:niryatkranti@gmail.com" class="contact-tile">
+              <div>
+                <div class="font-mono" style="font-size:0.68rem;color:var(--cyan)">DIRECT SECRETARIAT EMAIL</div>
+                <div class="font-display" style="font-weight:700">niryatkranti@gmail.com</div>
+              </div>
+              <span style="color:var(--saffron)">&rarr;</span>
+            </a>
+
+            <a href="tel:+919834555320" class="contact-tile">
+              <div>
+                <div class="font-mono" style="font-size:0.68rem;color:var(--cyan)">HELPLINE (MON–SAT · 10AM–6PM IST)</div>
+                <div class="font-display" style="font-weight:700">+91 9834555320 &middot; +91 8880466104</div>
+              </div>
+              <span style="color:var(--saffron)">&rarr;</span>
+            </a>
+
+            <a href="https://wa.me/919834555320" target="_blank" rel="noopener" class="contact-tile">
+              <div>
+                <div class="font-mono" style="font-size:0.68rem;color:var(--emerald)">WHATSAPP QUICK DESK</div>
+                <div class="font-display" style="font-weight:700">Chat Directly With NK Desk</div>
+              </div>
+              <span style="color:var(--emerald)">&rarr;</span>
+            </a>
+          </div>
+
+          <div style="display:flex;gap:12px">
+            <a href="https://www.linkedin.com/company/niryat-kranti" target="_blank" rel="noopener" class="btn btn--glass btn--sm">LinkedIn</a>
+            <a href="https://www.instagram.com/niryatkranti" target="_blank" rel="noopener" class="btn btn--glass btn--sm">Instagram</a>
+          </div>
+        </div>
+
+        <div class="enquiry-panel reveal-up">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+            <span class="font-mono" style="font-size:0.7rem;color:var(--saffron)">STRUCTURED PARTICIPATION APPLICATION</span>
+            <span id="db-live-counter" class="seg-pill">NETLIFY POSTGRES BACKEND</span>
+          </div>
+          <h3 class="font-display" style="font-size:1.55rem;font-weight:700;margin-bottom:20px">Submit Enquiry or Role Application</h3>
+
+          <form id="nk-enquiry-form" class="form-grid">
+            <div class="form-grid form-grid--2">
+              <div>
+                <label for="enquiry-name" class="field-label">Full Name *</label>
+                <input id="enquiry-name" name="name" class="field-input" type="text" required placeholder="e.g. Aarav Deshmukh" />
+              </div>
+              <div>
+                <label for="enquiry-email" class="field-label">Email Address *</label>
+                <input id="enquiry-email" name="email" class="field-input" type="email" required placeholder="name@enterprise.in" />
+              </div>
+            </div>
+
+            <div class="form-grid form-grid--2">
+              <div>
+                <label for="enquiry-mobile" class="field-label">Mobile / WhatsApp</label>
+                <input id="enquiry-mobile" name="mobile" class="field-input" type="tel" placeholder="+91 98XXXXXXXX" />
+              </div>
+              <div>
+                <label for="enquiry-org" class="field-label">Organization / Institution</label>
+                <input id="enquiry-org" name="organization" class="field-input" type="text" placeholder="Company, FPO, or College" />
+              </div>
+            </div>
+
+            <div class="form-grid form-grid--2">
+              <div>
+                <label for="enquiry-category" class="field-label">Participation Category</label>
+                <select id="enquiry-category" name="category" class="field-select">
+                  <option value="Enterprise Membership">Enterprise Membership (Member)</option>
+                  <option value="Internship Program (4-Month Cycle)">Internship Program (4-Month Cycle)</option>
+                  <option value="Leadership & Venture Ownership">Leadership &amp; Venture Ownership</option>
+                  <option value="Partner / Service Provider">Partner / Service Provider</option>
+                  <option value="Institutional Collaboration">Institutional Collaboration</option>
+                  <option value="Trade & Export Enquiry">Trade &amp; Export Development</option>
+                  <option value="General Participation">General Participation</option>
+                </select>
+              </div>
+              <div>
+                <label for="enquiry-subject" class="field-label">Subject / Focus Segment</label>
+                <input id="enquiry-subject" name="subject" class="field-input" type="text" placeholder="e.g. Horticulture Export / Digital" />
+              </div>
+            </div>
+
+            <div>
+              <label for="enquiry-message" class="field-label">Brief Overview &amp; Objectives</label>
+              <textarea id="enquiry-message" name="message" rows="3" class="field-textarea" placeholder="Tell us about your enterprise, institution, or project goals..."></textarea>
+            </div>
+
+            <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.82rem;color:var(--ink-light-muted)">
+              <input type="checkbox" required style="margin-top:4px;accent-color:var(--saffron)" />
+              <span>I consent to Niryat Kranti Foundation reviewing this submission for ecosystem coordination.</span>
+            </label>
+
+            <button id="enquiry-submit-btn" class="btn btn--primary" data-magnetic="0.2" type="submit" style="width:100%">
+              Register Application &amp; Save to Database &rarr;
+            </button>
+          </form>
+
+          <div id="enquiry-confirmation" style="display:none;margin-top:20px;padding:18px;border-radius:var(--r-md);background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.35)"></div>
+
+          <form id="ref-lookup-form" style="margin-top:22px;padding-top:18px;border-top:1px solid var(--border-dark);display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+            <input id="ref-lookup-input" class="field-input" type="text" placeholder="Verify Reference ID (e.g. NK-2026-123456)" style="flex:1;min-width:210px" aria-label="Verify Reference ID" />
+            <button class="btn btn--glass btn--sm" type="submit">Verify Status</button>
+          </form>
+          <div id="ref-lookup-result" class="font-mono" style="font-size:0.74rem;margin-top:8px;color:var(--ink-light-muted)"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sovereign Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-lockup" style="margin-bottom:16px">
+            <span class="brand-monogram">NK</span>
+            <span class="brand-text">
+              <span class="brand-text__name">Niryat Kranti Foundation</span>
+              <span class="brand-text__sub">Section 8 Not-for-Profit</span>
+            </span>
+          </div>
+          <p style="font-size:0.88rem;max-width:340px;margin-bottom:14px">
+            Building People. Empowering Businesses. Enabling Global Opportunities. Strengthening Indian capabilities from Nashik to international trade corridors.
+          </p>
+          <p class="font-mono" style="font-size:0.72rem;color:var(--cyan)">
+            CIN: U94990MR2026NPL479212<br />
+            NGO Darpan ID: MH/2026/1165187
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-title">Ecosystem</div>
+          <ul class="footer-links">
+            <li><a href="#introduction" data-scroll-link="#introduction">Introduction &amp; Approach</a></li>
+            <li><a href="#focus-areas" data-scroll-link="#focus-areas">Focus Areas</a></li>
+            <li><a href="#ecosystem" data-scroll-link="#ecosystem">5 Stakeholders</a></li>
+            <li><a href="#segments" data-scroll-link="#segments">Business Segments</a></li>
+            <li><button type="button" data-open-about>7 Foundation Objectives</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Get Involved</div>
+          <ul class="footer-links">
+            <li><button type="button" data-prefill-enquiry="Leadership & Venture Ownership">Become a Leader</button></li>
+            <li><button type="button" data-prefill-enquiry="Internship Program (4-Month Cycle)">Join 4-Month Internship</button></li>
+            <li><button type="button" data-prefill-enquiry="Partner / Service Provider">Become a Partner</button></li>
+            <li><button type="button" data-prefill-enquiry="Enterprise Membership">Enterprise Membership</button></li>
+            <li><button type="button" data-prefill-enquiry="Institutional Collaboration">Institutional Alliance</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Registered Secretariat</div>
+          <p style="font-size:0.85rem;margin-bottom:10px">
+            Virgaon, Baglan, Satana, Nashik, Maharashtra – 423301, India
+          </p>
+          <p style="font-size:0.85rem;margin-bottom:10px">
+            Email: <a href="mailto:niryatkranti@gmail.com" style="color:var(--saffron)">niryatkranti@gmail.com</a><br />
+            Tel: +91 9834555320 / +91 8880466104
+          </p>
+          <p style="font-size:0.8rem">Monday – Saturday · 10:00 AM – 6:00 PM IST</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Niryat Kranti Foundation. All Rights Reserved.</span>
+        <div style="display:flex;gap:18px">
+          <button type="button" data-open-legal="Privacy Policy">Privacy Policy</button>
+          <button type="button" data-open-legal="Terms & Conditions">Terms &amp; Conditions</button>
+          <button type="button" data-open-legal="Disclaimer">Disclaimer</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top -->
+  <button id="back-to-top" class="back-to-top" aria-label="Scroll back to top" type="button">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <polyline points="18 15 12 9 6 15" />
+    </svg>
+  </button>
+
+  <!-- Unified Inspector Modal -->
+  <div id="nk-modal-backdrop" class="nk-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div id="nk-modal-body" class="nk-modal-card"></div>
+  </div>
+</body>
+</html>
